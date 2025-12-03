@@ -1,0 +1,33 @@
+<h3 class="text-center mb-3">🔗 URL Shortener</h3>
+
+<form id="shortForm">
+    <input type="text" id="longUrl" class="form-control" placeholder="Enter long URL..." required>
+    <button class="btn btn-primary mt-3 w-100">Shorten URL</button>
+</form>
+
+<div id="result" class="alert alert-success mt-4 d-none"></div>
+
+<script>
+document.getElementById("shortForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const longUrl = document.getElementById("longUrl").value.trim();
+
+    const res = await fetch("/api/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ longUrl })
+    });
+
+    const data = await res.json();
+
+    if (data.shortUrl) {
+        const resultBox = document.getElementById("result");
+        resultBox.classList.remove("d-none");
+        resultBox.innerHTML = `
+            Short URL: 
+            <a href="${data.shortUrl}" target="_blank">${data.shortUrl}</a>
+        `;
+    }
+});
+</script>
